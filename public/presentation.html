@@ -79,13 +79,20 @@
             font-weight: 600;
         }
 
+        /* Barra de controles arriba a la derecha */
+        .top-controls {
+            position: fixed;
+            top: 24px;
+            right: 30px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
         /* Controles de navegación */
         .nav-button {
-            position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 48px;
+            width: 40px;
+            height: 40px;
             border-radius: 8px;
             background: #141414;
             border: 1px solid #2A2A2A;
@@ -93,9 +100,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 100;
             transition: all 200ms ease;
             color: #8A8A8A;
+            font-size: 18px;
+            line-height: 1;
         }
 
         .nav-button:hover {
@@ -104,12 +112,15 @@
             border-color: #FF6B00;
         }
 
-        .nav-button.prev {
-            left: 30px;
+        .nav-button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
         }
 
-        .nav-button.next {
-            right: 30px;
+        .nav-button:disabled:hover {
+            background: #141414;
+            color: #8A8A8A;
+            border-color: #2A2A2A;
         }
 
         /* Indicadores de dots */
@@ -360,59 +371,232 @@
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 48px;
+            gap: 18px;
+            margin-top: 28px;
         }
 
         .project-card {
             background: #141414;
             border: 1px solid #2A2A2A;
-            padding: 24px;
-            border-radius: 12px;
+            border-radius: 10px;
             position: relative;
             transition: all 200ms ease;
-            min-height: 200px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            overflow: hidden;
         }
 
         .project-card:hover {
+            transform: translateY(-3px);
+            border-color: #FF6B00;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.03);
+        }
+
+        .project-image-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            overflow: hidden;
+            background: #0A0A0A;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 300ms ease;
+            display: block;
+        }
+
+        /* Modificadores de alineación por imagen (para cuando la foto natural
+           no encuadra bien con crop superior — ej. screenshots de apps móviles). */
+        .project-image.align-center { object-position: center center; }
+        .project-image.align-bottom { object-position: center bottom; }
+        .project-image.fit-contain {
+            object-fit: contain;
+            background: #0A0A0A;
+        }
+
+        .project-body {
+            padding: 10px 13px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.12);
+            color: #FF6B00;
+            padding: 3px 9px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 107, 0, 0.25);
+        }
+
+        .project-country {
+            font-size: 11px;
+            color: #8A8A8A;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .project-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0;
+            letter-spacing: 0.1px;
+            line-height: 1.3;
+        }
+
+        .project-desc {
+            font-size: 12px;
+            color: #8A8A8A;
+            line-height: 1.45;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Cards de clientes internacionales (logos) */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .client-card {
+            position: relative;
+            background: #141414;
+            border: 1px solid #2A2A2A;
+            border-radius: 14px;
+            padding: 52px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            transition: all 200ms ease;
+            min-height: 340px;
+        }
+
+        .client-card:hover {
             transform: translateY(-4px);
             border-color: #FF6B00;
         }
 
-        .project-tag {
+        /* Badge de país flotante arriba a la derecha */
+        .client-country-badge {
             position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(255, 107, 0, 0.15);
-            color: #FF6B00;
-            padding: 4px 12px;
-            border-radius: 12px;
+            top: 14px;
+            right: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px 6px 9px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 600;
+            color: #C8C8C8;
+            letter-spacing: 0.2px;
         }
 
-        .project-emoji {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            font-size: 28px;
+        .client-country-badge .flag {
+            font-size: 16px;
+            line-height: 1;
         }
 
-        .project-name {
-            font-size: 18px;
+        .client-logo-wrap {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.025);
+            border-radius: 10px;
+        }
+
+        .client-logo {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        /* Tamaños específicos por logo (cada uno tiene distinto aspect ratio) */
+        .client-logo.size-shield {
+            /* Harley-Davidson — escudo cuadrado, el más reconocible → protagonista */
+            max-height: 130px;
+            max-width: 80%;
+        }
+
+        .client-logo.size-wordmark {
+            /* Acceso 360 — wordmark ancho y bajo */
+            max-height: 62px;
+            max-width: 85%;
+        }
+
+        .client-logo.size-screenshot {
+            /* EstateScribe — es una imagen tipo screenshot, debe llenar bien */
+            max-height: 130px;
+            max-width: 92%;
+        }
+
+        /* Forzar logos oscuros a blanco sobre fondo dark */
+        .client-logo.invert {
+            filter: brightness(0) invert(1);
+        }
+
+        .client-tag {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.14);
+            color: #FF6B00;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 107, 0, 0.28);
+        }
+
+        .client-name {
+            font-size: 19px;
             font-weight: 700;
             color: #FFFFFF;
-            margin-top: 48px;
-            margin-bottom: 8px;
+            margin: 0;
+            letter-spacing: 0.2px;
         }
 
-        .project-desc {
+        .client-desc {
             font-size: 13px;
             color: #8A8A8A;
-            line-height: 1.5;
+            line-height: 1.55;
+            margin: 0;
         }
 
         /* Process steps */
@@ -603,10 +787,35 @@
         /* Grid layout para slide 5 */
         .about-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 60px;
-            margin-top: 48px;
+            margin-top: 40px;
             align-items: start;
+        }
+
+        .about-logo-img {
+            height: 56px;
+            width: auto;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .about-tagline {
+            font-style: italic;
+            color: #FF6B00;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.2px;
+        }
+
+        .services-header {
+            font-size: 12px;
+            color: #FF6B00;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
         }
 
         .services-list {
@@ -728,11 +937,337 @@
             }
         }
 
+        /* Cover slide (slide 1): constrain content to left so no overlap con el panel derecho */
+        .slide.cover-slide > .content-item,
+        .slide.cover-slide > h1.content-item,
+        .slide.cover-slide > p.subtitle {
+            max-width: 60%;
+        }
+
+        /* Footer del cover: logos CodeSprint + BMG */
+        .footer-logos {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .footer-logo-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-logo-label {
+            font-size: 11px;
+            color: #8A8A8A;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-logo-img {
+            height: 28px;
+            width: auto;
+            display: block;
+        }
+
+        /* Chip claro para envolver el logo BMG y preservar su color de marca rojo */
+        .bmg-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+
+        .bmg-chip img {
+            height: 22px;
+            width: auto;
+            display: block;
+        }
+
+        /* Badge de BMG en esquina superior derecha (para slides 11, 12, 13) */
+        .bmg-corner-badge {
+            position: absolute;
+            top: 24px;
+            right: 200px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 50;
+        }
+
+        .bmg-corner-badge .bmg-chip img {
+            height: 20px;
+        }
+
+        .bmg-corner-badge-text {
+            font-size: 10px;
+            font-weight: 700;
+            color: #8A8A8A;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Logo BMG grande (slide de transición) — sobre un card claro para preservar el rojo de marca */
+        .bmg-hero-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px 36px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .bmg-hero-card img {
+            max-width: 260px;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .bmg-hero-caption {
+            font-size: 13px;
+            color: #8A8A8A;
+            margin-top: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* =========================================
+           Slides 15-18 — Propuesta / Alianza / Cierre
+           ========================================= */
+
+        /* Slide 16 — EL MODELO (alliance cards) */
+        .alliance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 32px;
+        }
+
+        .alliance-card {
+            background: #141414;
+            border: 1px solid #2A2A2A;
+            border-top: 4px solid #2A2A2A;
+            border-radius: 12px;
+            padding: 28px 28px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .alliance-card.orange-top { border-top-color: #FF6B00; }
+        .alliance-card.white-top { border-top-color: rgba(255, 255, 255, 0.55); }
+
+        .alliance-brand {
+            display: flex;
+            align-items: center;
+            height: 32px;
+            margin-bottom: 2px;
+        }
+
+        .alliance-brand img {
+            height: 28px;
+            width: auto;
+            display: block;
+        }
+
+        .alliance-brand-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+        }
+
+        .alliance-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0;
+        }
+
+        .alliance-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alliance-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            color: #C8C8C8;
+            line-height: 1.5;
+        }
+
+        .alliance-list li::before {
+            content: "✓";
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .alliance-list.check-green li::before { color: #22C55E; }
+        .alliance-list.check-orange li::before { color: #FF6B00; }
+
+        .alliance-footer {
+            margin-top: 28px;
+            text-align: center;
+            font-style: italic;
+            color: #8A8A8A;
+            font-size: 13px;
+        }
+
+        /* Slide 17 — EL NUEVO SEGMENTO */
+        .new-segment-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: start;
+            margin-top: 28px;
+        }
+
+        .new-segment-grid .paragraph {
+            font-size: 14px;
+            color: #C8C8C8;
+            max-width: none;
+            line-height: 1.65;
+        }
+
+        .benefits-card {
+            background: #141414;
+            border: 1px solid #2A2A2A;
+            border-left: 3px solid #FF6B00;
+            border-radius: 12px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .benefit-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            color: #C8C8C8;
+            line-height: 1.5;
+        }
+
+        .benefit-arrow {
+            color: #FF6B00;
+            font-weight: 800;
+            flex-shrink: 0;
+            font-size: 15px;
+            margin-top: -1px;
+        }
+
+        /* Slide 18 — CIERRE FINAL */
+        .slide.final-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .final-corner-dots {
+            position: absolute;
+            top: 60px;
+            right: 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 10px);
+            gap: 14px;
+            opacity: 0.55;
+        }
+
+        .final-corner-dots > div {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #FF6B00;
+        }
+
+        .final-center {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .final-logo {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 44px;
+            line-height: 1;
+        }
+
+        .final-question {
+            font-size: 28px;
+            font-weight: 400;
+            color: #FFFFFF;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            letter-spacing: -0.2px;
+        }
+
+        .final-question .word {
+            display: inline-block;
+            opacity: 0;
+            margin-right: 0.3em;
+        }
+
+        .slide.active .final-question .word {
+            animation: fadeInUp 500ms ease-out forwards;
+        }
+
+        .final-tagline {
+            font-size: 18px;
+            font-style: italic;
+            color: #FF6B00;
+            font-weight: 600;
+            margin-bottom: 40px;
+            letter-spacing: 0.2px;
+        }
+
+        .final-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .final-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 107, 0, 0.08);
+            border: 1px solid rgba(255, 107, 0, 0.25);
+            padding: 12px 20px;
+            border-radius: 24px;
+            color: #C8C8C8;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .slide.final-slide .footer-bar {
+            justify-content: center;
+        }
+
+        .slide.final-slide .footer-text {
+            color: #8A8A8A;
+            letter-spacing: 1px;
+        }
+
         /* Fullscreen button */
         .fullscreen-btn {
-            position: fixed;
-            top: 30px;
-            right: 30px;
             width: 40px;
             height: 40px;
             background: #141414;
@@ -743,9 +1278,9 @@
             align-items: center;
             justify-content: center;
             color: #8A8A8A;
-            z-index: 100;
             transition: all 200ms ease;
             font-size: 18px;
+            line-height: 1;
         }
 
         .fullscreen-btn:hover {
@@ -761,7 +1296,7 @@
         <div class="progress-bar"></div>
 
         <!-- SLIDE 1: COVER -->
-        <div class="slide active">
+        <div class="slide active cover-slide">
             <div class="orange-left-border"></div>
             <div class="content-item logo">
                 <span class="code">Code</span><span class="sprint">Sprint</span>
@@ -779,8 +1314,16 @@
             </div>
 
             <div class="footer-bar">
-                <span class="footer-text">PREPARADO PARA  BMG GROUP</span>
-                <span class="footer-text right">CONFIDENCIAL</span>
+                <div class="footer-logos">
+                    <div class="footer-logo-group">
+                        <span class="footer-logo-label">Por</span>
+                        <img class="footer-logo-img" src="/logo-codesprint.png" alt="CodeSprint">
+                    </div>
+                    <div class="footer-logo-group">
+                        <span class="footer-logo-label">Para</span>
+                        <span class="bmg-chip"><img src="/bmg-logo.png" alt="BMG Group"></span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -868,25 +1411,23 @@
 
         <!-- SLIDE 5: QUIÉNES SOMOS -->
         <div class="slide">
-            <div class="section-chip">02 — CODESPRINT</div>
-            <div class="logo content-item" style="font-size: 48px; margin-bottom: 24px;">
-                <span class="code">Code</span><span class="sprint">Sprint</span>
-            </div>
-            <p style="font-style: italic; color: #8A8A8A; margin-bottom: 24px;" class="content-item">Construimos lo que imaginas.</p>
-            <div class="orange-divider content-item"></div>
-            <p class="paragraph content-item">Somos una empresa de desarrollo de software con base en Bolivia, especializada en software a medida, aplicaciones móviles y soluciones con IA. Trabajamos con empresas en toda Latinoamérica que quieren crecer a través de la tecnología.</p>
-            
+            <div class="section-chip">02 — QUIÉNES SOMOS</div>
             <div class="about-grid">
-                <div></div>
                 <div>
-                    <p style="font-size: 13px; color: #FF6B00; font-weight: 700; margin-bottom: 16px;" class="content-item">NUESTROS SERVICIOS</p>
+                    <img class="about-logo-img content-item" src="/logo-codesprint.png" alt="CodeSprint">
+                    <p class="about-tagline content-item">Construimos lo que imaginas.</p>
+                    <div class="orange-divider content-item"></div>
+                    <p class="paragraph content-item">Somos una empresa de desarrollo de software con base en Bolivia, especializada en software a medida, aplicaciones móviles y soluciones con IA. Trabajamos con empresas en toda Latinoamérica que quieren crecer a través de la tecnología.</p>
+                    <p class="footer-locations content-item">🌍 Bolivia · Argentina · Colombia · Estados Unidos</p>
+                </div>
+                <div>
+                    <p class="services-header content-item">Nuestros servicios</p>
                     <div class="services-list">
                         <div class="service-pill content-item">🔍 Descubrimiento & Diagnóstico</div>
                         <div class="service-pill content-item">💻 Software a la Medida</div>
                         <div class="service-pill content-item">🧠 Consultoría Estratégica IA</div>
                         <div class="service-pill content-item">🤖 Agentes de IA</div>
                     </div>
-                    <p class="footer-locations content-item">🌍 Bolivia · Argentina · Colombia · Estados Unidos</p>
                 </div>
             </div>
         </div>
@@ -894,71 +1435,122 @@
         <!-- SLIDE 6: PROYECTOS -->
         <div class="slide">
             <div class="section-chip">02 — NUESTRO TRABAJO</div>
-            <h1 class="content-item">Proyectos en producción</h1>
+            <h1 class="content-item" style="font-size: 40px; margin-bottom: 10px;">Algunos de nuestros proyectos</h1>
+            <p class="subtitle content-item" style="font-size: 14px; margin-bottom: 0;">Casos reales en producción aplicando tecnología a distintos negocios.</p>
             <div class="projects-grid">
                 <div class="project-card content-item">
-                    <span class="project-tag">App Móvil</span>
-                    <span class="project-emoji">📱</span>
-                    <div class="project-name">App4Hire</div>
-                    <div class="project-desc">Conecta empresas con profesionales verificados de oficios.</div>
+                    <div class="project-image-wrap">
+                        <img class="project-image align-center" src="/a4h.png" alt="App4Hire" loading="lazy">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-tag">App Móvil</span>
+                            <span class="project-country">🇨🇦 Canadá</span>
+                        </div>
+                        <div class="project-name">App4Hire</div>
+                        <div class="project-desc">Conecta empresas con profesionales verificados de oficios mediante videos de habilidades.</div>
+                    </div>
                 </div>
                 <div class="project-card content-item">
-                    <span class="project-tag">E-commerce</span>
-                    <span class="project-emoji">🛍️</span>
-                    <div class="project-name">Ferroblack</div>
-                    <div class="project-desc">Plataforma B2B con sistema de cotización integrado.</div>
+                    <div class="project-image-wrap">
+                        <img class="project-image" src="/Ferroblack.png" alt="Ferroblack" loading="lazy">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-tag">E-commerce</span>
+                            <span class="project-country">🇧🇴 Bolivia</span>
+                        </div>
+                        <div class="project-name">Ferroblack</div>
+                        <div class="project-desc">Plataforma B2B con sistema de cotización integrado y gestión administrativa.</div>
+                    </div>
                 </div>
                 <div class="project-card content-item">
-                    <span class="project-tag">Plat. Social</span>
-                    <span class="project-emoji">🎬</span>
-                    <div class="project-name">XClub</div>
-                    <div class="project-desc">Contenido exclusivo, streaming y monetización directa.</div>
+                    <div class="project-image-wrap">
+                        <img class="project-image" src="/xclub.png" alt="XClub" loading="lazy">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-tag">Plat. Social</span>
+                            <span class="project-country">🇨🇦 Canadá</span>
+                        </div>
+                        <div class="project-name">XClub</div>
+                        <div class="project-desc">Contenido exclusivo, suscripciones, streaming en vivo y monetización directa.</div>
+                    </div>
                 </div>
                 <div class="project-card content-item">
-                    <span class="project-tag">Blockchain</span>
-                    <span class="project-emoji">⛓️</span>
-                    <div class="project-name">ANFT</div>
-                    <div class="project-desc">Inversión inmobiliaria con Web3 y contratos inteligentes.</div>
+                    <div class="project-image-wrap">
+                        <img class="project-image" src="/Anft.png" alt="ANFT" loading="lazy">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-tag">Blockchain</span>
+                            <span class="project-country">🇧🇴 Bolivia</span>
+                        </div>
+                        <div class="project-name">ANFT</div>
+                        <div class="project-desc">Inversión inmobiliaria online con Web3, Blockchain y contratos inteligentes.</div>
+                    </div>
                 </div>
                 <div class="project-card content-item">
-                    <span class="project-tag">Healthcare</span>
-                    <span class="project-emoji">🏥</span>
-                    <div class="project-name">Clínica Los Ángeles</div>
-                    <div class="project-desc">Web + sistema de gestión de citas médicas.</div>
+                    <div class="project-image-wrap">
+                        <img class="project-image" src="/Clinica_angeles.png" alt="Clínica Los Ángeles" loading="lazy">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-tag">Salud</span>
+                            <span class="project-country">🇧🇴 Bolivia</span>
+                        </div>
+                        <div class="project-name">Clínica Los Ángeles</div>
+                        <div class="project-desc">Sitio web + sistema interno de gestión de citas médicas.</div>
+                    </div>
                 </div>
                 <div class="project-card content-item">
-                    <span class="project-tag">Sistema POS</span>
-                    <span class="project-emoji">💳</span>
-                    <div class="project-name">El Sao ERP</div>
-                    <div class="project-desc">POS multi-sucursal, inventario y eventos.</div>
+                    <div class="project-image-wrap">
+                        <img class="project-image" src="/el_sao.png" alt="El Sao ERP" loading="lazy">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-tag">Sistema POS</span>
+                            <span class="project-country">🇧🇴 Bolivia</span>
+                        </div>
+                        <div class="project-name">El Sao ERP</div>
+                        <div class="project-desc">POS multi-sucursal, control de inventario, producción y eventos.</div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 7: PRODUCTOS PROPIOS -->
+        <!-- SLIDE 7: CLIENTES INTERNACIONALES -->
         <div class="slide">
-            <div class="section-chip">02 — PRODUCTOS PROPIOS</div>
-            <h1 class="content-item">También construimos nuestros propios productos</h1>
-            <div class="four-cards-grid">
-                <div class="feature-card content-item" style="border-left-color: #8B5CF6;">
-                    <div style="font-size: 11px; color: #8B5CF6; font-weight: 700; margin-bottom: 8px;">AI RECRUITING</div>
-                    <h3>Imagina Nexxo</h3>
-                    <p>Analiza y puntúa CVs automáticamente con IA.</p>
+            <div class="section-chip">02 — ALCANCE INTERNACIONAL</div>
+            <h1 class="content-item" style="font-size: 44px; margin-bottom: 10px;">Nuestro trabajo cruza fronteras</h1>
+            <p class="subtitle content-item" style="font-size: 14px; margin-bottom: 0;">Colaboramos con empresas en múltiples países, aplicando las mismas prácticas y calidad.</p>
+            <div class="clients-grid">
+                <div class="client-card content-item">
+                    <span class="client-country-badge"><span class="flag">🇺🇸</span> Estados Unidos</span>
+                    <div class="client-logo-wrap">
+                        <img class="client-logo invert size-shield" src="/harley-davidson.svg" alt="Harley-Davidson">
+                    </div>
+                    <span class="client-tag">Automoción</span>
+                    <div class="client-name">Harley-Davidson</div>
+                    <p class="client-desc">Desarrollo de herramientas digitales para una de las marcas icónicas de motocicletas a nivel mundial.</p>
                 </div>
-                <div class="feature-card content-item" style="border-left-color: #06B6D4;">
-                    <div style="font-size: 11px; color: #06B6D4; font-weight: 700; margin-bottom: 8px;">GAMIFICATION</div>
-                    <h3>Pulso de Código</h3>
-                    <p>Gamificación para equipos más productivos.</p>
+                <div class="client-card content-item">
+                    <span class="client-country-badge"><span class="flag">🇪🇸</span> España</span>
+                    <div class="client-logo-wrap">
+                        <img class="client-logo invert size-wordmark" src="/acceso.svg" alt="Acceso 360">
+                    </div>
+                    <span class="client-tag">Inteligencia de Medios</span>
+                    <div class="client-name">Acceso 360</div>
+                    <p class="client-desc">Plataforma líder en monitorización y análisis de medios con más de 700 clientes en Europa.</p>
                 </div>
-                <div class="feature-card content-item" style="border-left-color: #EC4899;">
-                    <div style="font-size: 11px; color: #EC4899; font-weight: 700; margin-bottom: 8px;">E-COMMERCE</div>
-                    <h3>Mercado en 48h</h3>
-                    <p>Diseña y vende productos en tiempo récord.</p>
-                </div>
-                <div class="feature-card content-item" style="border-left-color: #14B8A6;">
-                    <div style="font-size: 11px; color: #14B8A6; font-weight: 700; margin-bottom: 8px;">REAL ESTATE</div>
-                    <h3>Realty Hub</h3>
-                    <p>Gestiona propiedades, visitas y ventas en una plataforma.</p>
+                <div class="client-card content-item">
+                    <span class="client-country-badge"><span class="flag">🇺🇸</span> Estados Unidos</span>
+                    <div class="client-logo-wrap">
+                        <img class="client-logo size-screenshot" src="/estatescribe.png" alt="EstateScribe">
+                    </div>
+                    <span class="client-tag">Legal Tech</span>
+                    <div class="client-name">EstateScribe</div>
+                    <p class="client-desc">Software de planificación patrimonial con IA para abogados, diseñado por y para estudios jurídicos.</p>
                 </div>
             </div>
         </div>
@@ -1002,13 +1594,19 @@
             <p class="subtitle content-item">Aplicamos nuestro proceso a la plataforma de Bienes Adjudicados de BMG.</p>
             <p style="color: #FF6B00; font-style: italic; margin-top: 32px;" class="content-item">Así es como trabajamos: diagnóstico → comparación → solución.</p>
             <div style="margin-top: 48px;" class="content-item">
-                <span style="display: inline-block; padding: 12px 24px; background: rgba(255, 107, 0, 0.15); border-radius: 20px; border: 1px solid rgba(255, 107, 0, 0.3); color: #FF6B00; font-size: 13px; font-weight: 700;">BMG GROUP</span>
-                <p style="color: #8A8A8A; margin-top: 8px; font-size: 13px;">Bienes Adjudicados y Servicios · Bolivia</p>
+                <div class="bmg-hero-card">
+                    <img src="/bmg-logo.png" alt="BMG Group">
+                </div>
+                <p class="bmg-hero-caption">Bienes Adjudicados y Servicios · Bolivia</p>
             </div>
         </div>
 
         <!-- SLIDE 10: DIAGNÓSTICO BMG -->
         <div class="slide">
+            <div class="bmg-corner-badge">
+                <span class="bmg-corner-badge-text">Caso</span>
+                <span class="bmg-chip"><img src="/bmg-logo.png" alt="BMG"></span>
+            </div>
             <div class="section-chip">03 — DIAGNÓSTICO</div>
             <h1 class="content-item">Auditamos el sistema actual de BMG</h1>
             <p class="subtitle content-item">Estos son los hallazgos más críticos y lo que le cuestan al negocio.</p>
@@ -1039,6 +1637,10 @@
 
         <!-- SLIDE 11: COMPARACIÓN COMPETITIVA -->
         <div class="slide">
+            <div class="bmg-corner-badge">
+                <span class="bmg-corner-badge-text">Caso</span>
+                <span class="bmg-chip"><img src="/bmg-logo.png" alt="BMG"></span>
+            </div>
             <div class="section-chip">03 — ANÁLISIS COMPETITIVO</div>
             <h1 class="content-item">Comparado con los bancos bolivianos</h1>
             <p class="subtitle content-item">Nadie en Bolivia tiene hoy una plataforma verdaderamente moderna.</p>
@@ -1101,38 +1703,42 @@
 
         <!-- SLIDE 12: LA SOLUCIÓN -->
         <div class="slide">
+            <div class="bmg-corner-badge">
+                <span class="bmg-corner-badge-text">Caso</span>
+                <span class="bmg-chip"><img src="/bmg-logo.png" alt="BMG"></span>
+            </div>
             <div class="section-chip">03 — LA SOLUCIÓN</div>
             <h1 class="content-item">La nueva plataforma propuesta</h1>
             <div class="projects-grid">
-                <div class="project-card content-item">
-                    <div class="project-emoji">🔍</div>
-                    <div class="project-name">Búsqueda inteligente</div>
-                    <div class="project-desc">Filtros por depto., tipo, precio. Solo Bolivia.</div>
+                <div class="feature-card content-item">
+                    <div class="emoji">🔍</div>
+                    <h3>Búsqueda inteligente</h3>
+                    <p>Filtros por depto., tipo, precio. Solo Bolivia.</p>
                 </div>
-                <div class="project-card content-item">
-                    <div class="project-emoji">🗺</div>
-                    <div class="project-name">Mapa interactivo</div>
-                    <div class="project-desc">Vista split-screen: mapa + listado sincronizados.</div>
+                <div class="feature-card content-item">
+                    <div class="emoji">🗺</div>
+                    <h3>Mapa interactivo</h3>
+                    <p>Vista split-screen: mapa + listado sincronizados.</p>
                 </div>
-                <div class="project-card content-item">
-                    <div class="project-emoji">📱</div>
-                    <div class="project-name">Mobile-first</div>
-                    <div class="project-desc">100% responsive para el 80% que navega en celular.</div>
+                <div class="feature-card content-item">
+                    <div class="emoji">📱</div>
+                    <h3>Mobile-first</h3>
+                    <p>100% responsive para el 80% que navega en celular.</p>
                 </div>
-                <div class="project-card content-item">
-                    <div class="project-emoji">📊</div>
-                    <div class="project-name">Dashboard analítico</div>
-                    <div class="project-desc">Métricas por propiedad y banco. Reportes automáticos.</div>
+                <div class="feature-card content-item">
+                    <div class="emoji">📊</div>
+                    <h3>Dashboard analítico</h3>
+                    <p>Métricas por propiedad y banco. Reportes automáticos.</p>
                 </div>
-                <div class="project-card content-item">
-                    <div class="project-emoji">💬</div>
-                    <div class="project-name">WhatsApp directo</div>
-                    <div class="project-desc">Consulta al ejecutivo correcto del departamento.</div>
+                <div class="feature-card content-item">
+                    <div class="emoji">💬</div>
+                    <h3>WhatsApp directo</h3>
+                    <p>Consulta al ejecutivo correcto del departamento.</p>
                 </div>
-                <div class="project-card content-item">
-                    <div class="project-emoji">🗂</div>
-                    <div class="project-name">Panel de gestión</div>
-                    <div class="project-desc">Flujo Publicado → Reservado → Vendido con trazabilidad.</div>
+                <div class="feature-card content-item">
+                    <div class="emoji">🗂</div>
+                    <h3>Panel de gestión</h3>
+                    <p>Flujo Publicado → Reservado → Vendido con trazabilidad.</p>
                 </div>
             </div>
         </div>
@@ -1181,20 +1787,120 @@
                 </div>
             </div>
         </div>
+
+        <!-- SLIDE 14: LA PROPUESTA (transición) -->
+        <div class="slide">
+            <div class="orange-left-border"></div>
+            <div class="section-chip">04 — NUESTRA PROPUESTA</div>
+            <h1 class="content-item" style="font-size: 66px; max-width: 900px;">Una alianza<br>estratégica.</h1>
+            <p class="subtitle content-item" style="max-width: 720px;">No venimos a venderles un sistema. Venimos a construir un nuevo segmento de negocio juntos.</p>
+            <p class="content-item" style="color: #FF6B00; font-style: italic; margin-top: 28px; font-size: 15px; font-weight: 600; letter-spacing: 0.2px;">BMG Digital — by CodeSprint</p>
+        </div>
+
+        <!-- SLIDE 15: EL MODELO -->
+        <div class="slide">
+            <div class="section-chip">04 — EL MODELO</div>
+            <h1 class="content-item" style="font-size: 44px;">¿Qué aporta cada parte?</h1>
+            <div class="alliance-grid">
+                <div class="alliance-card orange-top content-item">
+                    <div class="alliance-brand">
+                        <img src="/logo-codesprint.png" alt="CodeSprint">
+                    </div>
+                    <h3 class="alliance-title">Nosotros ponemos</h3>
+                    <ul class="alliance-list check-green">
+                        <li>Desarrollo y arquitectura del sistema</li>
+                        <li>Diseño UX/UI profesional</li>
+                        <li>Infraestructura cloud y hosting</li>
+                        <li>Mantenimiento y evolución continua</li>
+                        <li>Analítica, reportes y dashboard</li>
+                        <li>Toda la operación técnica</li>
+                    </ul>
+                </div>
+                <div class="alliance-card white-top content-item">
+                    <div class="alliance-brand">
+                        <span class="alliance-brand-text">BMG</span>
+                    </div>
+                    <h3 class="alliance-title">BMG pone</h3>
+                    <ul class="alliance-list check-orange">
+                        <li>Experiencia y credibilidad en el mercado boliviano</li>
+                        <li>Red de contactos con empresas a nivel nacional</li>
+                        <li>Capacidad de captación comercial</li>
+                        <li>Validación y peso institucional</li>
+                        <li>Oferta del producto al mercado</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="alliance-footer content-item">Una relación donde cada parte hace lo que mejor sabe hacer.</p>
+        </div>
+
+        <!-- SLIDE 16: EL NUEVO SEGMENTO (BMG DIGITAL) -->
+        <div class="slide">
+            <div class="section-chip">04 — BMG DIGITAL</div>
+            <h1 class="content-item" style="font-size: 48px; line-height: 1.15;">
+                <span style="color: #FFFFFF;">Code</span><span style="color: #FF6B00;">Sprint</span> construye.<br>BMG vende.
+            </h1>
+            <div class="orange-divider content-item"></div>
+            <div class="new-segment-grid">
+                <p class="paragraph content-item">Creamos juntos <strong style="color: #FFFFFF;">"BMG Digital by CodeSprint"</strong> — un nuevo producto dentro del portafolio de BMG que permite ofrecer soluciones tecnológicas a otras empresas bolivianas, usando la red y reputación de BMG como canal comercial y la capacidad técnica de CodeSprint como motor operativo.</p>
+                <div class="benefits-card content-item">
+                    <div class="benefit-row">
+                        <span class="benefit-arrow">→</span>
+                        <span>BMG amplía su portafolio sin carga operativa tecnológica.</span>
+                    </div>
+                    <div class="benefit-row">
+                        <span class="benefit-arrow">→</span>
+                        <span>CodeSprint escala con el respaldo de una marca establecida.</span>
+                    </div>
+                    <div class="benefit-row">
+                        <span class="benefit-arrow">→</span>
+                        <span>Bolivia obtiene acceso a tecnología de primer nivel.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: CIERRE FINAL -->
+        <div class="slide final-slide">
+            <div class="orange-left-border"></div>
+            <div class="final-corner-dots">
+                <div></div><div></div><div></div><div></div>
+                <div></div><div></div><div></div><div></div>
+                <div></div><div></div><div></div><div></div>
+                <div></div><div></div><div></div><div></div>
+            </div>
+            <div class="final-center">
+                <div class="final-logo logo content-item">
+                    <span class="code">Code</span><span class="sprint">Sprint</span>
+                </div>
+                <div class="final-question">
+                    <span class="word" style="animation-delay: 700ms;">¿Construimos</span>
+                    <span class="word" style="animation-delay: 900ms;">esto</span>
+                    <span class="word" style="animation-delay: 1100ms;">juntos?</span>
+                </div>
+                <p class="final-tagline content-item" style="animation-delay: 1350ms;">BMG Digital — by CodeSprint</p>
+                <div class="final-pills content-item" style="animation-delay: 1550ms;">
+                    <span class="final-pill">📧 contacto@codesprint.com</span>
+                    <span class="final-pill">🌐 codesprint-landing.vercel.app</span>
+                </div>
+            </div>
+            <div class="footer-bar">
+                <span class="footer-text">Cochabamba, Bolivia · Abril 2026</span>
+            </div>
+        </div>
     </div>
 
-    <!-- Controles de navegación -->
-    <button class="nav-button prev" aria-label="Slide anterior">←</button>
-    <button class="nav-button next" aria-label="Siguiente slide">→</button>
+    <!-- Barra de controles arriba a la derecha -->
+    <div class="top-controls">
+        <button class="nav-button prev" aria-label="Slide anterior" title="Slide anterior (←)">←</button>
+        <button class="nav-button next" aria-label="Siguiente slide" title="Siguiente slide (→)">→</button>
+        <button class="fullscreen-btn" title="Modo pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+    </div>
 
     <!-- Indicadores de dots -->
     <div class="dots-container"></div>
 
     <!-- Contador de slides -->
-    <div class="slide-counter"><span class="current-slide">1</span> / 13</div>
-
-    <!-- Botón fullscreen -->
-    <button class="fullscreen-btn" title="Modo pantalla completa" aria-label="Pantalla completa">⛶</button>
+    <div class="slide-counter"><span class="current-slide">1</span> / 17</div>
 
     <script>
         const slides = document.querySelectorAll('.slide');
